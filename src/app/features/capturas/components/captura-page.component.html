@@ -1,0 +1,29 @@
+<div class="container">
+  <h1>Registrar Captura</h1>
+
+  <form [formGroup]="capturaForm" (ngSubmit)="guardarCaptura()">
+    <div>
+      <label>Especie:</label>
+      <input formControlName="especie" placeholder="Nombre de la especie" />
+    </div>
+
+    <div>
+      <label>Pescador (opcional):</label>
+      <input formControlName="pescador" placeholder="Nombre del pescador" />
+    </div>
+
+    <div>
+      <label>Foto:</label>
+      <input type="file" accept="image/*" capture="camera" (change)="onFotoSeleccionada($event)" />
+    </div>
+
+    <button (click)="testMockCaptura()" style="margin-top:1rem; background: orange; color:white;">
+  Test Captura Mock
+</button>
+    <!-- <button type="submit" [disabled]="capturaForm.invalid">Guardar Captura</button> -->
+  </form>
+
+  <div class="contador">
+    <h2>Total capturas de este bote: {{ contador }}</h2>
+  </div>
+</div>
